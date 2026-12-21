@@ -58,18 +58,14 @@ select option {
 }
 
 .selector {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     grid-area: one;
     padding: 0;
     align-items: stretch;
 }
 
 .field {
-    flex: 1 1 10rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -104,14 +100,22 @@ h1 {
     margin: 0;
 }
 
-@media (max-aspect-ratio: 4/3) {
-    .graph-container {
-        aspect-ratio: 2.5 / 1;
-    }
-}
 
-@media (orientation: portrait) {
-    .graph-container {
-        aspect-ratio: 1.5 / 1;
+@media (max-width: 50rem) {
+    .main {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "one"
+        "dos"
+        "tre";
+    }
+
+    .selector {
+        grid-template-columns: 1fr;
+    }
+
+    .field + .field {
+        border-left: 0;
+        border-top: 0.5rem solid #181926;
     }
 }

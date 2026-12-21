@@ -17,7 +17,8 @@ const chart = new Chart(ctx, {
         }], 
     },
     options: {
-        responsive: true
+        responsive: true,
+        maintainAspectRatio: true
     }
 });
 
@@ -47,8 +48,15 @@ async function getPrice(area) {
     chart.update();
 }
 
+function updateRatio() {
+    chart.options.aspectRatio = window.innerWidth / window.innerHeight < 0.9 ? 1.5: window.innerWidth / window.innerHeight < 1.3 ? 2.5 : 4
+    chart.resize();
+}
 getPrice(area.value);
+updateRatio();
 
 area.addEventListener("change", () => {
     getPrice(area.value);
 });
+
+window.addEventListener("resize", updateRatio)

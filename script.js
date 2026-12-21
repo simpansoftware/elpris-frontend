@@ -1,5 +1,6 @@
 const price = document.getElementById("price");
 const area = document.getElementById("area");
+const currency = document.getElementById("currency")
 const ctx = document.getElementById("chart");
 
 const timeFormatter = new Intl.DateTimeFormat("sv-SE", {
@@ -8,18 +9,12 @@ const timeFormatter = new Intl.DateTimeFormat("sv-SE", {
     minute: "2-digit",
 });
 
-function sthlm(date = new Date()) {
-    const formatted = new Intl.DateTimeFormat("sv-SE", {timeZone: "Europe/Stockholm"}).format(date)
-    const [year, month, day] = formatted.split("-")
-    return { year, month, day }
-}
-
 const chart = new Chart(ctx, {
     type: 'line',
     data: {
         labels: [],
          datasets: [{
-            label: "Elpris under dagen",
+            label: "Elpris under dagen (" + unitLabel() + ")",
             data: [],
             fill: true,
             tension: 0.3,
@@ -34,6 +29,20 @@ const chart = new Chart(ctx, {
     }
 });
 
+function sthlm(date = new Date()) {
+    const formatted = new Intl.DateTimeFormat("sv-SE", {timeZone: "Europe/Stockholm"}).format(date)
+    const [year, month, day] = formatted.split("-")
+    return { year, month, day }
+}
+
+function toUnit(kwh) {
+    return kwh * Number(currency.value);
+}
+
+function unitLabel() {
+    return currency.value === "100" ? "öre/kWh" : "kr/kWh"
+}
+
 async function getPrice(area) {
     const { year, month, day } = sthlm();
     const dateReformatted = year + "/" + month + "-" + day + "_" + area;
@@ -47,7 +56,7 @@ async function getPrice(area) {
         const prices = await response.json()
         const index = prices.findIndex(p => Date.parse(p.time_start) <= now && now < Date.parse(p.time_end));
         if (index !== -1 ) {
-            price.textContent = prices[index].SEK_per_kWh.toFixed(3) + " kr/kWh";
+            price.textContent = toUnit(prices[index].SEK_per_kWh).toFixed(currency.value === "100" ? 1 : 3) + " " + unitLabel();
         } else {
             price.textContent = "Inget pris hittades för nu."
         }
@@ -57,11 +66,12 @@ async function getPrice(area) {
         }
         
         const labels = prices.map(p => timeFormatter.format(new Date(p.time_start)));
-        const values = prices.map(price => price.SEK_per_kWh);
+        const values = prices.map(price => toUnit(price.SEK_per_kWh));
         const pointRadius = prices.map((price, i) => {
             return i === index ? 4: 0;
         });
         chart.data.labels = labels;
+        chart.data.datasets[0].label = "Elpris under dagen (" + unitLabel() + ")";
         chart.data.datasets[0].data = values;
         chart.data.datasets[0].pointRadius = pointRadius;
         chart.update();
@@ -81,6 +91,10 @@ getPrice(area.value);
 updateRatio();
 
 area.addEventListener("change", () => {
+    getPrice(area.value);
+});
+
+currency.addEventListener("change", () => {
     getPrice(area.value);
 });
 

@@ -58,7 +58,27 @@ select option {
 }
 
 .selector {
-    grid-area: one
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    grid-area: one;
+    padding: 0;
+    align-items: stretch;
+}
+
+.field {
+    flex: 1 1 10rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.field + .field {
+    border-left: 0.5rem solid #181926
 }
 
 .price {

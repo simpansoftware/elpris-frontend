@@ -1,20 +1,35 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Elpris</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h1>Elpris just nu:</h1>
-        <label for="area">Område:</label>
-        <select name="area" id="area">
-            <option value="SE1">SE1</option>
-            <option value="SE2">SE2</option>
-            <option value="SE3">SE3</option>
-            <option value="SE4" selected>SE4</option>
-        </select>
-        <h2 id="price">Laddar pris...</h2>
+        <h1>Elpris</h1>
+        <div class="container">
+            <div class="main">
+                <div class="selector">
+                <label for="area">Område:</label>
+                <select name="area" id="area">
+                    <option value="SE1">SE1</option>
+                    <option value="SE2">SE2</option>
+                    <option value="SE3">SE3</option>
+                    <option value="SE4" selected>SE4</option>
+                </select>
+                </div>
+                <div class="price">
+                    <h2>Pris just nu:</h2>
+                    <p id="price">Laddar pris...</p>
+                </div>
+                <div class="graph">
+                    <h2>Priskurva:</h2>
+                    <canvas id="chart" width="400" height="100">Your browser does not support the canvas element.</canvas>
+                </div>
+            </div>
+        </div>
+        <script src="chart.js"></script>
         <script src="script.js"></script>
     </body>
 </html>

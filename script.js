@@ -1,15 +1,20 @@
 const price = document.getElementById("price");
 const area = document.getElementById("area");
 
-function getPrice(area) {
+async function getPrice(area) {
     const fullDate = new Date();
     const year = fullDate.getFullYear();
-    const month = fullDate.getMonth();
-    const day = fullDate.getDate();
+    const month = String(fullDate.getMonth() + 1).padStart(2, "0");
+    const day = String(fullDate.getDate()).padStart(2, "0");
     const dateReformatted = year + "/" + month + "-" + day + "_" + area
-    // todo: figure out how to get the index thingamajig 
-    const response = fetch("https://www.elprisetjustnu.se/api/v1/prices/" + dateReformatted + ".json")
-    const prices = response.json()
+    const index = fullDate.getHours() * 4 + Math.floor(fullDate.getMinutes() / 15)
+    const response = await fetch("https://www.elprisetjustnu.se/api/v1/prices/" + dateReformatted + ".json")
+    const prices = await response.json()
+    price.textContent = prices[index].SEK_per_kWh.toFixed(2); + " kr/kwh";
 }
 
 getPrice(area.value);
+
+area.addEventListener("change", () => {
+    getPrice(area.value);
+});

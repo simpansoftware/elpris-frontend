@@ -49,9 +49,11 @@ async function getPrice(area) {
 }
 
 function updateRatio() {
-    chart.options.aspectRatio = window.innerWidth / window.innerHeight < 0.9 ? 1.5: window.innerWidth / window.innerHeight < 1.3 ? 2.5 : 4
+    const aspectRatio = window.innerWidth / window.innerHeight
+    chart.options.aspectRatio = aspectRatio < 0.9 ? 1.5: aspectRatio < 1.3 ? 2.5 : 4
     chart.resize();
 }
+
 getPrice(area.value);
 updateRatio();
 

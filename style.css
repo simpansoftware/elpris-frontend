@@ -15,6 +15,19 @@ body {
     grid-template-rows: auto 1fr;
 }
 
+select {
+    background-color: #6e738d;
+    border: 0.25rem solid #181926;
+    height: 2rem;
+    width: 8rem;
+    border-radius: 0.25rem;
+    color: #cad3f5;
+}
+
+select option {
+    border: 0.25rem solid #181926;
+}
+
 .container {
     width: 100%;
     min-height: 100vh;
